@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: hsl(40 20% 97%);
+  --foreground: hsl(220 20% 10%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(220 20% 10%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(220 20% 10%);
+  --primary: hsl(36 90% 50%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(220 15% 94%);
+  --secondary-foreground: hsl(220 20% 10%);
+  --muted: hsl(220 10% 94%);
+  --muted-foreground: hsl(220 10% 45%);
+  --accent: hsl(36 90% 50%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 72% 51%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(220 13% 88%);
+  --input: hsl(220 13% 88%);
+  --ring: hsl(36 90% 50%);
+  --radius: 0.75rem;
+  --table-header: hsl(220 20% 12%);
+  --table-header-foreground: hsl(40 20% 95%);
+  --table-row-hover: hsl(36 90% 50% / 0.06);
+  --table-stripe: hsl(220 15% 97%);
+}
+
+.dark {
+  --background: hsl(220 20% 7%);
+  --foreground: hsl(40 20% 95%);
+  --card: hsl(220 18% 10%);
+  --card-foreground: hsl(40 20% 95%);
+  --popover: hsl(220 18% 10%);
+  --popover-foreground: hsl(40 20% 95%);
+  --primary: hsl(36 90% 50%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(220 15% 15%);
+  --secondary-foreground: hsl(40 20% 95%);
+  --muted: hsl(220 15% 15%);
+  --muted-foreground: hsl(220 10% 55%);
+  --accent: hsl(36 90% 50%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(220 15% 18%);
+  --input: hsl(220 15% 18%);
+  --ring: hsl(36 90% 50%);
+  --table-header: hsl(220 20% 12%);
+  --table-header-foreground: hsl(40 20% 95%);
+  --table-row-hover: hsl(36 90% 50% / 0.08);
+  --table-stripe: hsl(220 15% 9%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-table-header: var(--table-header);
+  --color-table-header-foreground: var(--table-header-foreground);
+  --color-table-row-hover: var(--table-row-hover);
+  --color-table-stripe: var(--table-stripe);
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter, 'Inter', sans-serif);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-space-grotesk, 'Space Grotesk', sans-serif);
+  }
 }
